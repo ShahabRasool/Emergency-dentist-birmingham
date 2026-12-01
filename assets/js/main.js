@@ -163,25 +163,39 @@
     });
   });
 
-  /* ---------- Contact form: opens the visitor's email app ---------- */
-  const form = $("[data-mail-form]");
-  if (form) {
+  /* ---------- Date fields: no past dates ---------- */
+  $$("[data-min-today]").forEach((el) => {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    el.min = d.toISOString().slice(0, 10);
+  });
+
+  /* ---------- Contact + appointment forms: open the visitor's email app ---------- */
+  $$("[data-mail-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
       const d = new FormData(form);
-      const subject = `Dental enquiry from ${d.get("name")}`;
-      const body = [
-        `Name: ${d.get("name")}`,
-        `Phone: ${d.get("phone")}`,
-        `Email: ${d.get("email") || "-"}`,
-        `Problem: ${d.get("problem")}`,
-        "",
-        d.get("message") || "",
-      ].join("\n");
+      const name = d.get("name") || d.get("Name") || "website visitor";
+      let subject, body;
+      if (form.dataset.subject) {
+        // Generic: list every filled field as "Label: value"
+        subject = `${form.dataset.subject} - ${name}`;
+        body = [...d.entries()].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`).join("\n");
+      } else {
+        subject = `Dental enquiry from ${name}`;
+        body = [
+          `Name: ${d.get("name")}`,
+          `Phone: ${d.get("phone")}`,
+          `Email: ${d.get("email") || "-"}`,
+          `Problem: ${d.get("problem")}`,
+          "",
+          d.get("message") || "",
+        ].join("\n");
+      }
       window.location.href = `mailto:${form.dataset.mailForm}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       const note = $("[data-form-note]", form);
       if (note) note.hidden = false;
     });
-  }
+  });
 })();

@@ -59,7 +59,7 @@
   </div>
   <div class="mx-auto flex h-20 max-w-[88rem] items-stretch justify-between gap-4 px-5 sm:px-8 lg:px-12">
     <a href="index.html" class="flex shrink-0 items-center" aria-label="Emergency Dentist Birmingham AL, home">
-      <span class="block bg-white px-2.5 py-1.5"><img src="assets/images/logo.jpg" alt="Birmingham Emergency Dental" width="200" height="54" class="h-9 w-auto sm:h-10"></span>
+      <img src="assets/images/logo.png" alt="Birmingham Emergency Dental" width="580" height="144" class="logo h-10 w-auto sm:h-12">
     </a>
     <nav class="hidden items-stretch lg:flex" aria-label="Main">
       <a href="index.html" data-nav="index" class="nav-link">Home</a>
@@ -67,14 +67,21 @@
       <a href="services.html" data-nav="services" class="nav-link">Services</a>
       <a href="contact.html" data-nav="contact" class="nav-link">Contact</a>
     </nav>
-    <div class="flex items-center gap-3">
-      <a href="tel:+12055962889" class="btn btn-glass hidden !px-5 !py-4 sm:inline-flex">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href="tel:+12055962889" class="btn btn-glass hidden !px-5 !py-4 xl:inline-flex">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.5C3 14 10 21 18.5 21c.6 0 1.2 0 1.8-.1a1 1 0 0 0 .7-1v-3.2a1 1 0 0 0-.8-1l-3.3-.8a1 1 0 0 0-1 .3l-1 1.3a14 14 0 0 1-6.9-6.9l1.3-1a1 1 0 0 0 .3-1l-.8-3.3a1 1 0 0 0-1-.8H4.1a1 1 0 0 0-1 .7C3 4.3 3 4.9 3 5.5Z"/></svg>
         205-596-2889
       </a>
-      <button type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" class="flex items-center gap-3 border border-white/30 px-4 py-3.5 text-[0.72rem] font-bold uppercase tracking-[0.2em] transition-colors hover:bg-white/10 lg:hidden">
+      <a href="tel:+12055962889" aria-label="Call 205-596-2889" class="flex size-12 items-center justify-center border border-white/30 transition-colors hover:bg-white/10 xl:hidden [&>svg]:size-5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.5C3 14 10 21 18.5 21c.6 0 1.2 0 1.8-.1a1 1 0 0 0 .7-1v-3.2a1 1 0 0 0-.8-1l-3.3-.8a1 1 0 0 0-1 .3l-1 1.3a14 14 0 0 1-6.9-6.9l1.3-1a1 1 0 0 0 .3-1l-.8-3.3a1 1 0 0 0-1-.8H4.1a1 1 0 0 0-1 .7C3 4.3 3 4.9 3 5.5Z"/></svg>
+      </a>
+      <a href="index.html#appointment" class="btn btn-book hidden !px-5 !py-4 md:inline-flex">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2.2 2.2 4.8-4.6"/></svg>
+        Book appointment
+      </a>
+      <button type="button" data-menu-open aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="flex h-12 items-center gap-3 border border-white/30 px-3.5 text-[0.72rem] font-bold uppercase tracking-[0.2em] transition-colors hover:bg-white/10 sm:px-4 lg:hidden">
         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-        Menu
+        <span class="hidden sm:inline">Menu</span>
       </button>
     </div>
   </div>
@@ -85,7 +92,7 @@
   <div class="relative grid h-full overflow-y-auto md:grid-cols-[1.2fr_1fr]">
     <div class="flex flex-col px-6 pb-10 pt-6 sm:px-10">
       <div class="menu-item flex items-center justify-between">
-        <span class="bg-white px-2.5 py-1.5"><img src="assets/images/logo.jpg" alt="Birmingham Emergency Dental" width="200" height="54" class="h-9 w-auto"></span>
+        <img src="assets/images/logo.png" alt="Birmingham Emergency Dental" width="580" height="144" class="logo h-10 w-auto">
         <button type="button" data-menu-close class="flex items-center gap-3 border border-white/30 px-4 py-3.5 text-[0.72rem] font-bold uppercase tracking-[0.2em] text-white hover:bg-white/10">
           Close
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -97,6 +104,10 @@
         <a href="services.html" class="menu-item group flex items-baseline gap-6 border-b border-white/15 py-5 text-white"><span class="text-xs tracking-[0.3em] text-tan">03</span><span class="font-serif text-4xl transition-[letter-spacing] duration-500 ease-klaas group-hover:tracking-[0.02em] sm:text-5xl">Services</span></a>
         <a href="contact.html" class="menu-item group flex items-baseline gap-6 border-b border-white/15 py-5 text-white"><span class="text-xs tracking-[0.3em] text-tan">04</span><span class="font-serif text-4xl transition-[letter-spacing] duration-500 ease-klaas group-hover:tracking-[0.02em] sm:text-5xl">Contact</span></a>
       </nav>
+      <a href="index.html#appointment" class="menu-item btn btn-book mt-10 w-full sm:w-auto sm:self-start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2.2 2.2 4.8-4.6"/></svg>
+        Book an appointment
+      </a>
       <div class="menu-item mt-auto pt-10">
         <p class="text-[0.7rem] uppercase tracking-[0.3em] text-tan">Dental emergency? Call 24/7</p>
         <a href="tel:+12055962889" class="mt-3 block font-serif text-4xl text-white sm:text-5xl">205-596-2889</a>
@@ -138,7 +149,7 @@
             Call Now: 205-596-2889
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
           </a>
-          <a href="services.html" class="btn btn-dark">Our services</a>
+          <a href="#appointment" class="btn btn-book">Book appointment</a>
         </div>
       </div>
 
@@ -380,11 +391,156 @@
           Call Now: 205-596-2889
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
         </a>
-        <a href="contact.html" class="btn btn-dark">Contact us</a>
+        <a href="#appointment" class="btn btn-book">Book appointment</a>
       </div>
     </div>
   </section>
   <!-- CTA:END -->
+
+  <!-- ============ 5. BOOK AN APPOINTMENT ============ -->
+  <section class="scroll-mt-20 bg-linen-light" id="appointment" aria-labelledby="appointment-title">
+    <div class="mx-auto max-w-[88rem] px-5 py-24 sm:px-8 md:py-36 lg:px-12">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-0">
+
+        <!-- left: info panel -->
+        <aside class="relative flex flex-col overflow-hidden bg-navy p-8 text-white sm:p-12 lg:col-span-5" data-reveal>
+          <img src="assets/images/clinic-care.jpg" alt="" class="absolute inset-0 size-full object-cover opacity-15" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/90 to-navy"></div>
+          <div class="relative flex flex-1 flex-col">
+            <div class="eyebrow eyebrow-light"><b>5</b><i></i>Appointments</div>
+            <h2 id="appointment-title" class="mt-8 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.05]">Book your appointment</h2>
+            <p class="mt-6 max-w-md leading-relaxed text-white/75">Tell us when suits you and what’s wrong. Our team will call you back to confirm a time, usually within 30 minutes.</p>
+
+            <ol class="mt-10 space-y-6 border-l border-white/15 pl-6">
+              <li class="relative">
+                <span class="absolute -left-[1.95rem] top-0.5 flex size-4 items-center justify-center rounded-full border border-burly bg-navy"><span class="size-1.5 rounded-full bg-burly"></span></span>
+                <p class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-burly">Step 1</p>
+                <p class="mt-1.5 text-white/85">Send your request using this form.</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[1.95rem] top-0.5 flex size-4 items-center justify-center rounded-full border border-burly bg-navy"><span class="size-1.5 rounded-full bg-burly"></span></span>
+                <p class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-burly">Step 2</p>
+                <p class="mt-1.5 text-white/85">We call you to confirm the date and time.</p>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[1.95rem] top-0.5 flex size-4 items-center justify-center rounded-full border border-burly bg-navy"><span class="size-1.5 rounded-full bg-burly"></span></span>
+                <p class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-burly">Step 3</p>
+                <p class="mt-1.5 text-white/85">Visit us at 1616 Montclair Rd and get out of pain.</p>
+              </li>
+            </ol>
+
+            <dl class="mt-12 grid grid-cols-2 gap-px border border-white/15 bg-white/15 text-sm">
+              <div class="bg-navy p-5"><dt class="text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-tan">Hours</dt><dd class="mt-2 font-serif text-xl">Open 24/7</dd></div>
+              <div class="bg-navy p-5"><dt class="text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-tan">Pricing</dt><dd class="mt-2 font-serif text-xl">Sliding scale</dd></div>
+            </dl>
+
+            <div class="mt-auto pt-12">
+              <div class="border-l-2 border-burly bg-white/5 px-5 py-4">
+                <p class="text-sm font-semibold text-white">In severe pain, bleeding or swelling?</p>
+                <p class="mt-1 text-sm text-white/70">Don’t wait for a callback. Call us now, day or night.</p>
+                <a href="tel:+12055962889" class="mt-3 inline-block font-serif text-3xl text-white transition-colors hover:text-burly">205-596-2889</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- right: form -->
+        <form data-mail-form="admin@emergencydentistbirminghamal.com" data-subject="Appointment request" class="appt-form bg-white p-6 shadow-[0_30px_80px_-40px_rgba(3,25,44,0.35)] sm:p-10 lg:col-span-7 lg:p-14" data-reveal data-delay="120" novalidate>
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-tan-2/60 pb-6">
+            <div>
+              <p class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Appointment request</p>
+              <p class="mt-2 font-serif text-2xl sm:text-3xl">Your details</p>
+            </div>
+            <p class="text-xs text-grey">* Required</p>
+          </div>
+
+          <fieldset class="mt-8">
+            <legend class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Are you a new or existing patient? *</legend>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <label class="choice"><input type="radio" name="Patient" value="New patient" required checked><span>New patient</span></label>
+              <label class="choice"><input type="radio" name="Patient" value="Existing patient"><span>Existing patient</span></label>
+            </div>
+          </fieldset>
+
+          <div class="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+            <label class="block sm:mt-4">
+              <span class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Full name *</span>
+              <input class="field" type="text" name="Name" autocomplete="name" required placeholder="Your full name">
+            </label>
+            <label class="block sm:mt-4">
+              <span class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Phone *</span>
+              <input class="field" type="tel" name="Phone" autocomplete="tel" inputmode="tel" required placeholder="(205) 000-0000">
+            </label>
+            <label class="block sm:col-span-2 sm:mt-6">
+              <span class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Email</span>
+              <input class="field" type="email" name="Email" autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label class="block sm:col-span-2 sm:mt-6">
+              <span class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Reason for visit *</span>
+              <select class="field" name="Reason" required>
+                <option value="">Choose one</option>
+                <option>Toothache / teeth pain</option>
+                <option>Swollen jaw / abscess</option>
+                <option>Broken, chipped or cracked tooth</option>
+                <option>Knocked out tooth</option>
+                <option>Lost filling or crown</option>
+                <option>Extraction</option>
+                <option>Root canal</option>
+                <option>Broken dentures</option>
+                <option>Pediatric dental emergency</option>
+                <option>Check-up / cleaning</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label class="block sm:mt-6">
+              <span class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Preferred date *</span>
+              <input class="field" type="date" name="Preferred date" required data-min-today>
+            </label>
+            <label class="block sm:mt-6">
+              <span class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Preferred time *</span>
+              <select class="field" name="Preferred time" required>
+                <option value="">Choose a time</option>
+                <option>As soon as possible</option>
+                <option>Morning (8am – 12pm)</option>
+                <option>Afternoon (12pm – 5pm)</option>
+                <option>Evening (5pm – 9pm)</option>
+                <option>Overnight (9pm – 8am)</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset class="mt-8">
+            <legend class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Are you in pain right now?</legend>
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <label class="choice"><input type="radio" name="Pain level" value="No pain"><span>No</span></label>
+              <label class="choice"><input type="radio" name="Pain level" value="Some pain"><span>Some</span></label>
+              <label class="choice"><input type="radio" name="Pain level" value="Severe pain"><span>Severe</span></label>
+            </div>
+          </fieldset>
+
+          <label class="mt-6 block">
+            <span class="text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-grey">Anything we should know?</span>
+            <textarea class="field min-h-28 resize-y" name="Notes" rows="3" placeholder="Symptoms, insurance, accessibility needs…"></textarea>
+          </label>
+
+          <label class="mt-8 flex items-start gap-3 text-sm leading-relaxed text-dim">
+            <input type="checkbox" name="Consent" value="Yes" required class="mt-1 size-4 shrink-0 accent-navy">
+            <span>I agree to be contacted by phone or email about this appointment request. *</span>
+          </label>
+
+          <div class="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center">
+            <button type="submit" class="btn btn-solid w-full sm:w-auto">
+              Request appointment
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+            </button>
+            <p class="text-xs leading-relaxed text-grey">Opens your email app with your request filled in. Your appointment is confirmed once we call you back.</p>
+          </div>
+          <p data-form-note hidden class="mt-6 border-l-2 border-tan bg-linen-light px-4 py-3 text-sm text-dim">If your email app didn’t open, please call <a href="tel:+12055962889" class="link-u font-semibold text-brown">205-596-2889</a> or email <a href="mailto:admin@emergencydentistbirminghamal.com" class="link-u font-semibold text-brown">admin<wbr>@emergencydentistbirminghamal.com</a>.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
 
   <!-- ============ 5. CONTACT ============ -->
   <section class="bg-white" id="contact">
@@ -394,7 +550,7 @@
           <img src="assets/images/contact-dentist.jpg" alt="Smiling dentist holding dental tools" loading="lazy" class="object-top">
         </div>
         <div class="flex flex-col justify-center lg:col-span-7">
-          <div class="eyebrow" data-reveal><b>5</b><i></i>Contact</div>
+          <div class="eyebrow" data-reveal><b>6</b><i></i>Contact</div>
           <h2 class="mt-8 text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.05]" data-reveal data-delay="100">Contact Emergency Dentist Birmingham AL</h2>
           <p class="mt-6 text-lg text-dim" data-reveal data-delay="160">Visit us today for all sort of dental emergencies.</p>
 
@@ -444,7 +600,7 @@
 
     <div class="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.7fr_1.7fr_0.9fr]">
       <div>
-        <span class="inline-block bg-white px-2.5 py-1.5"><img src="assets/images/logo.jpg" alt="Birmingham Emergency Dental" width="200" height="54" class="h-10 w-auto" loading="lazy"></span>
+        <img src="assets/images/logo.png" alt="Birmingham Emergency Dental" width="580" height="144" class="logo h-12 w-auto" loading="lazy">
         <p class="mt-6 max-w-xs text-sm leading-relaxed text-linen/65">Urgent dental needs? Emergency Dentist Birmingham AL treats all sort of dental emergencies, day and night.</p>
       </div>
       <div>
@@ -485,6 +641,13 @@
   </div>
 </footer>
 <!-- FOOTER:END -->
+
+<!-- MOBILE CTA BAR:START -->
+<div class="mobile-cta fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-white/10 bg-navy/95 text-white backdrop-blur-md md:hidden" role="region" aria-label="Quick actions">
+  <a href="tel:+12055962889" class="flex items-center justify-center gap-2.5 py-4 text-[0.7rem] font-bold uppercase tracking-[0.18em] [&>svg]:size-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.5C3 14 10 21 18.5 21c.6 0 1.2 0 1.8-.1a1 1 0 0 0 .7-1v-3.2a1 1 0 0 0-.8-1l-3.3-.8a1 1 0 0 0-1 .3l-1 1.3a14 14 0 0 1-6.9-6.9l1.3-1a1 1 0 0 0 .3-1l-.8-3.3a1 1 0 0 0-1-.8H4.1a1 1 0 0 0-1 .7C3 4.3 3 4.9 3 5.5Z"/></svg>Call 24/7</a>
+  <a href="index.html#appointment" class="flex items-center justify-center gap-2.5 bg-burly py-4 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-navy [&>svg]:size-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2.2 2.2 4.8-4.6"/></svg>Book now</a>
+</div>
+<!-- MOBILE CTA BAR:END -->
 
 <script src="assets/js/main.js" defer></script>
 </body>

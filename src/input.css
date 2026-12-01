@@ -85,6 +85,10 @@
   .btn-glass { @apply border-tan-2/50 bg-tan-2/10 text-white backdrop-blur-md; }
   .btn-glass::before { @apply bg-white/15; }
 
+  /* Book-appointment call to action: warm solid that stands out on navy */
+  .btn-book { @apply border-burly bg-burly text-navy; }
+  .btn-book::before { @apply bg-linen-light; }
+
   /* "1 ——— Treatments" section label */
   .eyebrow {
     @apply flex items-center gap-6 text-[0.75rem] font-semibold uppercase tracking-[0.3em] text-dim;
@@ -167,6 +171,23 @@
   .card-hover:hover img { @apply scale-105; }
   .card-hover .card-arrow { @apply transition-transform duration-500 ease-klaas; }
   .card-hover:hover .card-arrow { @apply translate-x-2; }
+
+  /* Transparent logo: soft glow keeps it crisp over photos and navy */
+  .logo { @apply drop-shadow-[0_1px_6px_rgba(255,255,255,0.18)]; }
+
+  /* Radio "pill" choices used in the appointment form */
+  .choice { @apply relative block cursor-pointer; }
+  .choice input { @apply absolute inset-0 size-full cursor-pointer opacity-0; }
+  .choice span {
+    @apply flex h-full min-h-12 items-center justify-center border border-tan-2 px-3 py-3 text-center text-[0.72rem] font-semibold
+           uppercase tracking-[0.15em] text-dim transition-colors duration-200;
+  }
+  .choice:hover span { @apply border-grey text-brown; }
+  .choice input:checked + span { @apply border-navy bg-navy text-white; }
+  .choice input:focus-visible + span { outline: 2px solid var(--color-tan); outline-offset: 3px; }
+
+  /* Mobile call / book bar: leave room for it at the end of the page */
+  @media (width < 48rem) { body:has(.mobile-cta) { @apply pb-[3.25rem]; } }
 
   /* Form fields */
   .field {
