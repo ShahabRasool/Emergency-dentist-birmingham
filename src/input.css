@@ -172,8 +172,20 @@
   .card-hover .card-arrow { @apply transition-transform duration-500 ease-klaas; }
   .card-hover:hover .card-arrow { @apply translate-x-2; }
 
-  /* Transparent logo: soft glow keeps it crisp over photos and navy */
-  .logo { @apply drop-shadow-[0_1px_6px_rgba(255,255,255,0.18)]; }
+  /* Logo: tooth + cross inside an open "24/7" ring, with a serif wordmark.
+     Inline SVG + live text so it stays sharp at every size. */
+  .brand { @apply inline-flex items-center gap-2.5 text-white sm:gap-3; }
+  .brand-mark { @apply size-10 shrink-0 text-burly sm:size-11; }
+  .brand-cross { stroke: var(--color-navy); }
+  .brand-text { @apply flex flex-col leading-none; }
+  .brand-name { @apply font-serif text-[1.4rem] tracking-[-0.01em] sm:text-[1.6rem]; }
+  .brand-sub { @apply mt-1.5 text-[0.55rem] font-semibold uppercase tracking-[0.3em] text-burly sm:text-[0.6rem] sm:tracking-[0.34em]; }
+  .brand-lg .brand-mark { @apply size-12 sm:size-14; }
+  .brand-lg .brand-name { @apply text-[1.75rem] sm:text-[2rem]; }
+  .brand-lg .brand-sub { @apply text-[0.62rem]; }
+  .brand-lg .brand-cross { stroke: var(--color-ink); }
+  a:hover > .brand .brand-mark { @apply rotate-[8deg]; }
+  .brand-mark { @apply transition-transform duration-700 ease-klaas; }
 
   /* Radio "pill" choices used in the appointment form */
   .choice { @apply relative block cursor-pointer; }
