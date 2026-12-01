@@ -1,73 +1,67 @@
-# Emergency Dentist Birmingham AL — Homepage Concept
+# Emergency Dentist Birmingham AL — multi-page site
 
-Homepage redesign concept for https://emergencydentistbirminghamal.com/ (outreach preview).
+Static rebuild of https://emergencydentistbirminghamal.com/ using its own content, styled after the
+look of the Klaas dentist Webflow template (warm linen + deep navy palette, Gilda Display serif headings,
+Inter body text, square letter-spaced buttons, image colour-wipe reveals, fade-up on scroll).
 
-- **Direction:** Bold Swiss Modern
-- **Palette:** off-white `#f4f4f0`, ink `#111111`, signal red `#ff3b30` (small red text uses AA-safe `#d1001f`)
-- **Fonts:** Archivo (headings/body) + Archivo Narrow (labels, nav, numbers), loaded from Google Fonts without blocking the page
-- **Header:** full-width bar with a black 24/7 strip. It hides when you scroll down and comes back when you scroll up, and the nav underlines the section you are in.
+Built with **Tailwind CSS v4** (CLI build, no CDN).
+
+## Pages
+
+| File            | Live page        |
+|-----------------|------------------|
+| `index.html`    | Home             |
+| `about.html`    | About us         |
+| `services.html` | Services         |
+| `contact.html`  | Contact          |
 
 ## Files
 
 ```
-index.html            semantic markup, Tailwind utility classes only (no <style>, no custom CSS)
-assets/js/main.js     all behaviour (Web Animations API, transform/opacity only)
-README.md
+index.html, about.html, services.html, contact.html
+src/input.css          Tailwind v4 entry: @theme tokens (colours, fonts, easing) + components
+assets/css/style.css   compiled output (generated — do not edit by hand)
+assets/js/main.js      menu, sticky header, reveals, hero slider, counters, FAQ, contact form
+assets/images/         logo + photos (live site photos and template stock photos)
 ```
 
-Tailwind is loaded from the pinned CDN build:
-`https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11`.
-There is no build step, no package.json, no node_modules and no tailwind.config.
-
-## Run it
-
-Option 1: double-click `index.html` to open it in any modern browser. You need an internet connection for Tailwind, the fonts and the images.
-
-Option 2: use a local server (recommended, so that the `tel:` links, the map and the JS work the same way they will in production):
+## Develop
 
 ```bash
-cd edb-concept
-python3 -m http.server 8080
-# open http://localhost:8080
+npm install
+npm run dev     # watch src/input.css + HTML and rebuild assets/css/style.css
+npm run build   # minified production build
 ```
 
-Other ways to run a local server: `npx serve .`, or `ddev` / any Apache/Nginx docroot.
+Open any `.html` file in a browser (or serve the folder, e.g. `npx serve .`).
+Always run `npm run build` after changing classes in the HTML, so the new classes end up in `style.css`.
 
-## What's on the page
+### Design tokens (`src/input.css`)
 
-1. **Hero:** headline letters rise in one by one, a single image is revealed by a red wipe and drifts slightly on scroll, a live Central-Time tile shows "Open now", plus a call tile and quick-book chips. Each chip shows a short note taken from the live site, and "Continue" pre-fills the booking form.
-2. **Dual marquee:** two strips running in opposite directions. They speed up while you scroll and pause when off-screen.
-3. **01 How it works:** three steps with a connecting line that draws in, a statement whose words light up as you scroll, and count-up figures (24 / 7 / 365, all stated on the live site).
-4. **Around the clock:** the slider. It has a numbered index list, progress bars, arrows, pause, swipe and keyboard support, and an "n of N" counter.
-5. **02 Services:** a bento grid with a hover spotlight, plus a numbered list of the 12 common emergencies.
-6. **Emergency band:** a big call card with a phone-number marquee.
-7. **Google reviews slider:** compact cards. Long reviews are clamped with a "Read full review" button, and there are "n of N" labels. **These are empty slots for now.**
-8. **03 FAQ:** the 6 questions from the live site, with animated answers.
-9. **Booking form:** floating labels, service chips, date and time fields, validation, a 3-step tracker and a success animation. **This is a preview only. Nothing is sent.**
-10. **04 Contact:** address, directions link, phone, emails, a 24/7 hours list with today highlighted, and a Google map.
-11. **Footer:** a giant tap-to-call number, then 4 columns: logo, contact, hours and quick links.
+| Token            | Value     | Use                     |
+|------------------|-----------|-------------------------|
+| `navy`           | `#03192c` | dark sections, header   |
+| `ink`            | `#02101d` | footer                  |
+| `brown`          | `#382e27` | body text               |
+| `dim` / `grey`   | `#68574b` / `#927e70` | secondary text, solid buttons |
+| `tan` / `tan-2`  | `#b69f8f` / `#c9b4a7` | accents, borders |
+| `linen*`         | `#e4d9d1`, `#ebe3de`, `#faf7f5` | light sections |
+| `ivory`, `honeydew`, `azure` | pastel card backgrounds |
+| `font-serif`     | Gilda Display | headings |
+| `font-sans`      | Inter     | body |
+| `ease-klaas`     | `cubic-bezier(.075,.82,.165,1)` | letter-spacing / hover motion |
 
-The page respects `prefers-reduced-motion`. Infinite animations pause when off-screen. Sections below the fold use `content-visibility:auto`. Mobile works from 360px up, and the mobile menu has exactly one Book button and one Call button, styled differently.
+### Shared header & footer
 
-## Before going live: checklist
+The header, mobile menu, footer and the "Don't worry" call band are the same on every page.
+If you change one, copy the change into all four HTML files. The current nav link is highlighted
+automatically by `main.js` (via `data-nav`).
 
-- [ ] **Booking form is preview only.** Connect it to a real endpoint (Drupal Webform, Formspree, CRM, etc.) and remove the "preview only" text. Add spam protection and a privacy note.
-- [ ] **Reviews are placeholders.** The live site has no verifiable Google reviews; its theme testimonials (Brad Wilson, Trixie Payton, etc.) are generic filler and were NOT used. Add real Google reviews (name, rating, text, date), or embed them through the Google Places API or a widget.
-- [ ] **Host the images yourself.** The logo and photos are hotlinked from `emergencydentistbirminghamal.com/wp-content/uploads/...`. Download them, convert them to WebP/AVIF, add `srcset`, and update the paths. Replace the empty alt text on the originals with the alt text written here.
-- [ ] **No doctors are named on the live site**, so there is no doctor section. Add real dentist names, photos and credentials if the client provides them.
-- [ ] **Clarify the business model.** The live FAQ says the service "connects" callers to the nearest office, has a dentist "nearby nationwide", and can't confirm insurance or Medicaid. Confirm whether this is one clinic or a referral network, and adjust the `Dentist` JSON-LD type (it might be better as `MedicalBusiness`) and the copy to match.
-- [ ] **Hours and address mismatch.** The homepage says "24/7" and the About page says "24 hours a day, 365 days a year". The address (1616 Montclair Rd, Birmingham, AL 35210) appears only on the homepage. Verify both with the owner and against the Google Business Profile.
-- [ ] **Unverified claims were left out on purpose:** the "best dentist in Birmingham AL 10 times in a row by the Dental Association of Alabama" award, the "treated 10x over" line, and the placeholder statistics (client satisfaction %, etc.). Only add them back with proof.
-- [ ] **Social links:** none are on the live site. Add them to the footer if they exist.
-- [ ] **Brand colours:** the logo could not be inspected (the image host was blocked from the build sandbox). Check that it sits well on the white tile and against the red accent.
-- [ ] The live Contact link uses `http://`. Make sure the whole site is served over HTTPS with redirects.
-- [ ] For production, replace the Tailwind browser CDN with a compiled CSS build (or Drupal theme integration) for performance.
-- [ ] Update the canonical URL, the `og:image` (ideally 1200×630) and the meta description if the copy changes.
-- [ ] Test the `tel:` links on real phones, and check the map embed and the time-zone badge (America/Chicago).
-- [ ] **Text adapted from the live site:** headings, taglines, services, FAQ and contact details come from the live site (the paragraphs are lightly rewritten to fit the layout). Re-check the wording with the owner.
+## Before going live
 
-## Editing tips
-
-- **Hours:** change the `HOURS` object in `assets/js/main.js` (minutes from midnight per weekday, where 0 = Sunday) and the hours list in `#contact`.
-- **Slider autoplay:** change `data-autoplay="5500"` on `[data-slider]` and `data-autoplay="7000"` on `[data-reviews]`.
-- **Triage notes:** edit the `NOTES` object in `main.js`.
+- [ ] The contact form has no backend. It opens the visitor's email app (`mailto:`) with the message filled in. Connect it to Formspree, a CRM or similar if you need real submissions.
+- [ ] The live site's testimonials (Brad Wilson, Trixie Payton…) are theme placeholder text, and its statistics show placeholder digits. Neither was used. Add real Google reviews if available.
+- [ ] Left out on purpose because they can't be verified: "rated best dentist in Birmingham AL 10 times in a row by the Dental Association of Alabama" and "treated … 10x over". Add them back only with proof.
+- [ ] Photos other than the logo and the three live-site photos (`clinic-care.jpg`, `dental-emergency.jpg`, `contact-dentist.jpg`) come from the Klaas template demo (Pexels/Unsplash stock). Confirm you are allowed to use them, or replace them with your own photos.
+- [ ] Confirm whether this is one clinic or a referral network: the FAQ says there is "a dentist nearby nationwide".
+- [ ] Update `og:image` to absolute URLs once the site has its final domain.

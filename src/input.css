@@ -1,0 +1,210 @@
+/* Emergency Dentist Birmingham AL - Tailwind CSS v4 entry
+   Build:  npm run build   (or npm run dev to watch)
+   Output: assets/css/style.css                                   */
+@import "tailwindcss";
+
+@source "../*.html";
+@source "../assets/js/*.js";
+
+/* ------------------------------------------------------------------
+   Design tokens (warm linen + deep navy palette, serif display type)
+   ------------------------------------------------------------------ */
+@theme {
+  --font-serif: "Gilda Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #03192c;      /* dark sections */
+  --color-ink: #02101d;       /* footer */
+  --color-night: #0b1116;     /* hero base */
+  --color-brown: #382e27;     /* body text */
+  --color-dim: #68574b;       /* secondary text */
+  --color-grey: #927e70;      /* buttons / muted */
+  --color-tan: #b69f8f;       /* accent */
+  --color-tan-2: #c9b4a7;     /* borders */
+  --color-linen: #e4d9d1;
+  --color-linen-2: #ebe3de;
+  --color-linen-light: #faf7f5;
+  --color-smoke: #f2f0ee;
+  --color-burly: #ecbd9c;
+  --color-ivory: #fafaeb;     /* pastel card backgrounds */
+  --color-honeydew: #ecfdf4;
+  --color-azure: #ebf7fa;
+
+  --ease-klaas: cubic-bezier(0.075, 0.82, 0.165, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+}
+
+/* Hero slider progress bar (started from main.js, so kept outside @theme) */
+@keyframes timeline {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-white font-sans text-brown antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { @apply font-serif font-normal tracking-[-0.03em]; }
+  ::selection { @apply bg-tan text-white; }
+  :focus-visible { outline: 2px solid var(--color-tan); outline-offset: 3px; }
+  img { @apply select-none; }
+}
+
+/* ------------------------------------------------------------------
+   Components
+   ------------------------------------------------------------------ */
+@layer components {
+  /* Square, uppercase, letter-spaced button. A colour layer slides up
+     on hover while the letters open out. */
+  .btn {
+    @apply relative isolate inline-flex items-center justify-center gap-4 overflow-hidden border border-tan-2
+           px-7 py-5 text-[0.72rem] font-bold uppercase leading-none tracking-[0.2em] text-brown
+           transition-[letter-spacing,color,border-color] duration-[600ms] ease-klaas;
+  }
+  .btn::before {
+    content: "";
+    @apply absolute inset-0 -z-10 translate-y-full bg-linen-2 transition-transform duration-500 ease-out-expo;
+  }
+  .btn:hover { @apply tracking-[0.3em]; }
+  .btn:hover::before { @apply translate-y-0; }
+  .btn svg { @apply size-4 shrink-0 transition-transform duration-500 ease-klaas; }
+  .btn:hover svg { @apply translate-x-1; }
+
+  .btn-dark { @apply border-tan text-linen-light; }
+  .btn-dark::before { @apply bg-grey; }
+
+  .btn-solid { @apply border-grey bg-grey text-white; }
+  .btn-solid::before { @apply bg-navy; }
+
+  .btn-glass { @apply border-tan-2/50 bg-tan-2/10 text-white backdrop-blur-md; }
+  .btn-glass::before { @apply bg-white/15; }
+
+  /* "1 ——— Treatments" section label */
+  .eyebrow {
+    @apply flex items-center gap-6 text-[0.75rem] font-semibold uppercase tracking-[0.3em] text-dim;
+  }
+  .eyebrow b { @apply font-serif text-2xl font-normal tracking-normal text-tan; }
+  .eyebrow i { @apply block h-px w-16 bg-tan-2; }
+  .eyebrow-light { @apply text-linen; }
+  .eyebrow-light i { @apply bg-white/40; }
+
+  /* "——— Welcome ———" line title used in heroes */
+  .line-title {
+    @apply flex w-full items-center gap-6 text-[0.75rem] uppercase tracking-[0.3em] text-tan
+           transition-[letter-spacing] duration-[600ms] ease-klaas;
+  }
+  .line-title::before, .line-title::after { content: ""; @apply h-px flex-1 bg-burly/40; }
+  .line-title:hover { @apply tracking-[0.45em]; }
+
+  /* Underline link that grows on hover */
+  .link-u {
+    @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5
+           transition-[background-size] duration-500 ease-klaas;
+  }
+  .link-u:hover { @apply bg-[length:100%_1px]; }
+
+  /* Desktop nav link: thin bar on top marks the current page */
+  .nav-link {
+    @apply relative flex h-full items-center px-4 text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-white/85
+           transition-colors duration-200 hover:text-white;
+  }
+  .nav-link::before {
+    content: "";
+    @apply absolute inset-x-4 top-0 h-[3px] origin-left scale-x-0 bg-white transition-transform duration-500 ease-klaas;
+  }
+  .nav-link:hover::before, .nav-link[aria-current="page"]::before { @apply scale-x-100; }
+  .nav-link[aria-current="page"] { @apply text-white; }
+
+  /* Image that is uncovered by a colour panel when it scrolls in */
+  .img-reveal { @apply relative overflow-hidden; }
+  .img-reveal > img {
+    @apply size-full scale-125 object-cover transition-transform duration-[1600ms] ease-out-expo;
+  }
+  .img-reveal::after {
+    content: "";
+    @apply absolute inset-0 origin-right bg-navy transition-transform duration-[1100ms] ease-out-expo;
+  }
+  .img-reveal.reveal-linen::after { @apply bg-linen-2; }
+  .img-reveal.reveal-tan::after { @apply bg-tan; }
+  .img-reveal.is-in > img { @apply scale-100; }
+  .img-reveal.is-in::after { @apply scale-x-0; }
+  .img-reveal.zoom-hover:hover > img { @apply scale-105; }
+
+  /* Fade-up on scroll */
+  [data-reveal] {
+    @apply translate-y-10 opacity-0 transition-[opacity,transform] duration-[1100ms] ease-out-expo;
+  }
+  [data-reveal].is-in { @apply translate-y-0 opacity-100; }
+
+  /* Hero heading words rise in one by one */
+  .split-word { @apply inline-block overflow-hidden pb-[0.08em] align-bottom; }
+  .split-word > span {
+    @apply inline-block translate-y-[110%] transition-transform duration-[1200ms] ease-out-expo;
+  }
+  .is-ready .split-word > span { @apply translate-y-0; }
+
+  /* Hero slides */
+  .hero-slide {
+    @apply absolute inset-0 size-full scale-110 object-cover opacity-0 transition-[opacity,transform] duration-[1800ms] ease-out-expo;
+  }
+  .hero-slide.is-active { @apply scale-100 opacity-100; }
+
+  /* FAQ accordion (animated with grid rows) */
+  .faq-panel { @apply grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out-expo; }
+  .faq-item.is-open .faq-panel { @apply grid-rows-[1fr]; }
+  .faq-icon svg { @apply transition-transform duration-500 ease-klaas; }
+  .faq-item.is-open .faq-icon { @apply border-navy bg-navy text-white; }
+  .faq-item.is-open .faq-icon svg { @apply rotate-45; }
+
+  /* Service card hover: image zoom + arrow slide */
+  .card-hover img { @apply transition-transform duration-[1200ms] ease-out-expo; }
+  .card-hover:hover img { @apply scale-105; }
+  .card-hover .card-arrow { @apply transition-transform duration-500 ease-klaas; }
+  .card-hover:hover .card-arrow { @apply translate-x-2; }
+
+  /* Form fields */
+  .field {
+    @apply w-full border-0 border-b border-tan-2 bg-transparent px-0 py-4 text-base text-brown placeholder:text-grey
+           transition-colors duration-200 focus:border-navy focus:outline-none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Header states (set by main.js)
+   ------------------------------------------------------------------ */
+@layer components {
+  #site-header { @apply transition-[background-color,transform,box-shadow] duration-500 ease-out-expo; }
+  #site-header.is-scrolled { @apply bg-navy/95 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md; }
+  #site-header.is-scrolled .topbar { @apply hidden; }
+  #site-header.is-hidden { @apply -translate-y-full; }
+
+  #mobile-menu { @apply pointer-events-none invisible; }
+  #mobile-menu.is-open { @apply pointer-events-auto visible; }
+  #mobile-menu .menu-bg { @apply origin-top scale-y-0 transition-transform duration-700 ease-out-expo; }
+  #mobile-menu.is-open .menu-bg { @apply scale-y-100; }
+  #mobile-menu .menu-item {
+    @apply translate-y-8 opacity-0 transition-[opacity,transform] duration-700 ease-out-expo;
+  }
+  #mobile-menu.is-open .menu-item { @apply translate-y-0 opacity-100; }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: show everything, no movement
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal], .split-word > span, .menu-item { opacity: 1 !important; transform: none !important; }
+  .img-reveal::after { transform: scaleX(0) !important; }
+  .img-reveal > img { transform: none !important; }
+}

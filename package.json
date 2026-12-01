@@ -1,0 +1,14 @@
+{
+  "name": "emergency-dentist-birmingham",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Emergency Dentist Birmingham AL - static multi-page site built with Tailwind CSS v4",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/style.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.11",
+    "tailwindcss": "^4.1.11"
+  }
+}
